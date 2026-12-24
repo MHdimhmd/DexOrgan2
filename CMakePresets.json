@@ -1,0 +1,39 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-mingw-release",
+      "displayName": "Windows x64 Release (MinGW UCRT64)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mingw-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_PREFIX_PATH": "C:/msys64/ucrt64",
+        "DEXORGAN_BUILD_GUI": "ON",
+        "DEXORGAN_REQUIRE_GUI": "ON",
+        "DEXORGAN_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-core",
+      "displayName": "Linux Core and Tests",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/linux-core",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DEXORGAN_BUILD_GUI": "OFF",
+        "DEXORGAN_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "windows-mingw-release", "configurePreset": "windows-mingw-release"},
+    {"name": "linux-core", "configurePreset": "linux-core"}
+  ],
+  "testPresets": [
+    {"name": "windows-mingw-release", "configurePreset": "windows-mingw-release", "output": {"outputOnFailure": true}},
+    {"name": "linux-core", "configurePreset": "linux-core", "output": {"outputOnFailure": true}}
+  ]
+}

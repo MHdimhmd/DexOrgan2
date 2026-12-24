@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "categories": [
+    {"id": "photos", "name": "Photos", "icon": "image"},
+    {"id": "videos", "name": "Videos", "icon": "video"},
+    {"id": "music", "name": "Music", "icon": "music"},
+    {"id": "pdf", "name": "PDF", "icon": "file-text"},
+    {"id": "office", "name": "Office", "icon": "briefcase-business"},
+    {"id": "programming", "name": "Programming", "icon": "code-2"},
+    {"id": "university", "name": "University", "icon": "graduation-cap"},
+    {"id": "applications", "name": "Applications", "icon": "app-window"},
+    {"id": "archives", "name": "Archives", "icon": "archive"},
+    {"id": "text", "name": "Text", "icon": "file-text"},
+    {"id": "other", "name": "Other", "icon": "folder"},
+    {"id": "unknown", "name": "Unknown", "icon": "folder", "auto_move": false}
+  ]
+}

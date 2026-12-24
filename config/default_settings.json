@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "appearance": {
+    "glass_opacity": 218,
+    "monochrome": true,
+    "animations": true
+  },
+  "performance": {
+    "profile": "Balanced",
+    "idle_animations": false,
+    "worker_limit": 2
+  },
+  "organization": {
+    "require_preview": true,
+    "require_confirmation": true,
+    "overwrite_existing": false,
+    "recursive_scan": false
+  }
+}

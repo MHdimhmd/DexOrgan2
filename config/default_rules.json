@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {"id": "photos", "category": "Photos", "extensions": ["jpg", "jpeg", "png", "gif", "bmp", "webp", "heic", "tif", "tiff", "svg"], "keywords": [], "priority": 90, "enabled": true},
+    {"id": "videos", "category": "Videos", "extensions": ["mp4", "mkv", "mov", "avi", "webm", "wmv"], "keywords": [], "priority": 90, "enabled": true},
+    {"id": "music", "category": "Music", "extensions": ["mp3", "wav", "flac", "aac", "ogg", "m4a"], "keywords": [], "priority": 90, "enabled": true},
+    {"id": "pdf", "category": "PDF", "extensions": ["pdf"], "keywords": [], "priority": 85, "enabled": true},
+    {"id": "office", "category": "Office", "extensions": ["doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods"], "keywords": [], "priority": 85, "enabled": true},
+    {"id": "archives", "category": "Archives", "extensions": ["zip", "rar", "7z", "tar", "gz"], "keywords": [], "priority": 85, "enabled": true},
+    {"id": "programming", "category": "Programming", "extensions": ["cpp", "c", "h", "hpp", "py", "js", "ts", "html", "css", "json", "xml", "java", "rs", "go"], "keywords": [], "priority": 85, "enabled": true},
+    {"id": "text", "category": "Text", "extensions": ["txt", "md", "rtf", "log"], "keywords": [], "priority": 80, "enabled": true},
+    {"id": "shortcuts", "category": "Applications", "extensions": ["lnk", "url"], "keywords": [], "priority": 75, "enabled": true},
+    {"id": "university-keywords", "category": "University", "extensions": [], "keywords": ["assignment", "lecture", "research", "thesis", "university", "course", "notes"], "priority": 20, "enabled": true}
+  ]
+}
