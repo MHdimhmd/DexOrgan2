@@ -1,0 +1,74 @@
+name: DexOrgan Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install MinGW and Qt
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-sqlite3
+            zip
+
+      - name: Configure DexOrgan
+        shell: msys2 {0}
+        run: |
+          cmake -S . -B build/mingw-release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_PREFIX_PATH="$MINGW_PREFIX" \
+            -DSQLite3_INCLUDE_DIR="$MINGW_PREFIX/include" \
+            -DSQLite3_LIBRARY="$MINGW_PREFIX/lib/libsqlite3.dll.a" \
+            -DDEXORGAN_BUILD_GUI=ON \
+            -DDEXORGAN_REQUIRE_GUI=ON \
+            -DDEXORGAN_BUILD_TESTS=ON
+
+      - name: Compile
+        shell: msys2 {0}
+        run: |
+          cmake --build build/mingw-release --parallel
+
+      - name: Run tests
+        shell: msys2 {0}
+        run: |
+          ctest --test-dir build/mingw-release --output-on-failure
+
+      - name: Package application
+        shell: msys2 {0}
+        run: |
+          mkdir -p build/mingw-release/assets
+          cp -r assets config docs build/mingw-release/
+          cp README.md LICENSE build/mingw-release/
+          "$MINGW_PREFIX/bin/windeployqt.exe" \
+            --release --no-translations --compiler-runtime \
+            build/mingw-release/DexOrgan.exe
+          cd build/mingw-release
+          zip -r "$GITHUB_WORKSPACE/DexOrgan-Windows-x64.zip" .
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: DexOrgan-Windows-x64
+          path: DexOrgan-Windows-x64.zip
+          if-no-files-found: error
